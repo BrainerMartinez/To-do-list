@@ -28,9 +28,6 @@ const User = mongoose.model("User", new mongoose.Schema({
   password: { type: String, required: true },
   fechaRegistro: { type: Date, default: Date.now }
 }));
-
-  app.use(express.static (__dirname + "/public"));
-
 // Ruta principal que sirve el login
 app.get('/', (req, res) => {
   res.sendFile(__dirname + '/app/login.html');
