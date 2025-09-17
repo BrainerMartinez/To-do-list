@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Menú - Lista de Tareas</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="header-container">
+    <h1>Mis Tareas</h1>
+  </header>
+
+  <div>
+    <form id="taskForm">
+        <label for="tarea">Escribe aquí tu tarea</label>
+        <input type="text" id="taskInput" placeholder="Nombre de tu tarea" required>
+
+        <label for="priority">Prioridad</label>
+        <select id="priority">
+          <option value="Alta">Alta</option>
+          <option value="Media">Media</option>
+          <option value="Baja">Baja</option>
+        </select>
+
+        <button type="submit">Agregar tarea</button>
+    </form>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const taskForm = document.getElementById("taskForm");
+      const taskInput = document.getElementById("taskInput");
+      const prioritySelect = document.getElementById("priority");
+      const taskList = document.getElementById("taskList");
+
+      taskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = taskInput.value.trim();
+        const priority = prioritySelect.value;
+        if (text === "") return;
+
+        const li = document.createElement("li");
+
+        // Añadimos color según prioridad
+        let color = "black";
+        if(priority === "Alta") color = "red";
+        if(priority === "Media") color = "orange";
+        if(priority === "Baja") color = "green";
+
+        li.innerHTML = `
+          <input type="checkbox" class="checkTask">
+          <span class="taskText" style="color:${color}">${text} (${priority})</span>
+          <button class="editBtn">✏️</button>
+          <button class="deleteBtn">❌</button>
+        `;
+
+        taskList.appendChild(li);
+        taskInput.value = "";
+        prioritySelect.value = "Media"; // Reset
+
+        // Eliminar
+        li.querySelector(".deleteBtn").addEventListener("click", () => {
+          li.remove();
+        });
+
+        // Editar
+        li.querySelector(".editBtn").addEventListener("click", () => {
+          const newText = prompt("Editar tarea:", li.querySelector(".taskText").textContent.split(" (")[0]);
+          const newPriority = prompt("Prioridad (Alta, Media, Baja):", priority);
+          if(newText && newPriority){
+            let newColor = "black";
+            if(newPriority === "Alta") newColor = "red";
+            if(newPriority === "Media") newColor = "orange";
+            if(newPriority === "Baja") newColor = "green";
+            li.querySelector(".taskText").textContent = `${newText} (${newPriority})`;
+            li.querySelector(".taskText").style.color = newColor;
+          }
+        });
+
+        // Marcar completada
+        li.querySelector(".checkTask").addEventListener("change", (e) => {
+          if (e.target.checked) {
+            li.querySelector(".taskText").style.textDecoration = "line-through";
+          } else {
+            li.querySelector(".taskText").style.textDecoration = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+
+

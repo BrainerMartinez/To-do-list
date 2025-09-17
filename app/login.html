@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="estilo.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO-DO LIST</title>
+</head>
+<body>
+    <header class="header-container">
+        <h1>Login</h1>
+        <p>Ingresa tu usuario y contraseña</p>
+    </header>
+
+    <div>
+        <form class="form-container" id="loginForm">
+            <label for="usuario">Usuario</label>
+            <input type="email" id="usuario" placeholder="nombre de usuario" required>
+            
+            <label for="contraseña">Contraseña</label>
+            <input type="password" id="contraseña" placeholder="contraseña" required>
+            
+            <button type="submit">Iniciar sesión</button>
+        </form>
+
+        <p class="error" style="display:none;">Error al iniciar sesión</p>
+        
+        <p>¿Aún no tiene una cuenta? Regístrate aquí 
+            <a href="registro.html">Registrate</a>
+        </p>
+    </div>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* Fondo general */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  color: #fff;
+}
+
+/* --- Encabezado arriba --- */
+.header-container {
+  text-align: center;
+  margin-bottom: 20px;
+  position: absolute;
+  top: 20px;         
+  left: 50%;
+  transform: translateX(-50%);
+}
+.header-container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+.header-container p {
+  font-size: 1rem;
+  color: #ddd;
+}
+
+/* --- Contenedor del formulario --- */
+div {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 350px;
+  margin: 150px auto 0 auto; /* lo baja un poco para no chocar con el título */
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+/* Inputs del form */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+label {
+  text-align: left;
+  font-size: 0.9rem;
+  color: #eee;
+}
+
+input {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+}
+
+/* Botón */
+button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: #5765d5;
+}
+
+/* Texto de registro */
+p {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #eee;
+}
+
+a {
+  color: #ffd369;
+  text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para el menú principal */
+.menu-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.main-content {
+    background-color: #333;
+    padding: 30px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.main-content h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#userInfo {
+    color: #007bff;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#logoutBtn {
+    background-color: #dc3545;
+    margin-top: 10px;
+}
+
+#logoutBtn:hover {
+    background-color: #c82333;
+}
+
+/* Estilos para mensajes de error/éxito */
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    margin: 10px 0;
+    text-align: center;
+}
+.error{
+    color:red;
+}
+.impotancia{
+    outline: none;
+    border-bottom: 0;
+    border: none;
+    border-top: 0;
+}
